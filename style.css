@@ -8,7 +8,7 @@
 /* Body */
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
   color: white;
   height: 100vh;
   display: flex;
@@ -19,17 +19,25 @@ body {
 /* Main Container */
 .container {
   text-align: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   padding: 30px 40px;
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+  backdrop-filter: blur(15px);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.7),
+    inset 0 0 10px rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.container:hover {
+  transform: translateY(-5px);
 }
 
 /* Title */
 h1 {
   margin-bottom: 20px;
   font-size: 28px;
+  letter-spacing: 1px;
 }
 
 /* Sudoku Grid */
@@ -46,31 +54,33 @@ h1 {
   height: 45px;
   text-align: center;
   font-size: 18px;
-  border: 1px solid #444;
-  background: #111;
-  color: white;
+  border: 1px solid #555;
+  background: #0b0b1a;
+  color: #e0e7ff;
+  transition: 0.2s;
+}
+
+/* Hover effect */
+#grid input:hover {
+  background: #1e1b4b;
 }
 
 /* Thick 3x3 Borders */
-
-/* Vertical */
 #grid input:nth-child(3n) {
-  border-right: 3px solid white;
+  border-right: 3px solid #a855f7;
 }
 #grid input:nth-child(9n + 1) {
-  border-left: 3px solid white;
+  border-left: 3px solid #a855f7;
 }
-
-/* Horizontal */
 #grid input:nth-child(n+19):nth-child(-n+27),
 #grid input:nth-child(n+46):nth-child(-n+54) {
-  border-bottom: 3px solid white;
+  border-bottom: 3px solid #a855f7;
 }
 #grid input:nth-child(-n+9) {
-  border-top: 3px solid white;
+  border-top: 3px solid #a855f7;
 }
 #grid input:nth-child(n+73) {
-  border-bottom: 3px solid white;
+  border-bottom: 3px solid #a855f7;
 }
 
 /* Buttons */
@@ -82,28 +92,30 @@ button {
   padding: 10px 18px;
   margin: 6px;
   border: none;
-  border-radius: 8px;
-  background: #22c55e;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
   color: white;
   cursor: pointer;
   transition: 0.3s;
   font-size: 14px;
+  box-shadow: 0 5px 20px rgba(168,85,247,0.4);
 }
 
 button:hover {
-  background: #16a34a;
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(168,85,247,0.7);
 }
 
 /* Status Text */
 #status {
   margin-top: 12px;
   font-size: 14px;
-  color: #ccc;
+  color: #cbd5f5;
 }
 
 /* Active solving highlight */
 .active {
-  background: #22c55e !important;
+  background: #22d3ee !important;
   color: black !important;
+  box-shadow: 0 0 10px #22d3ee;
 }
