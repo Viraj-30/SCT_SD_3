@@ -1,0 +1,109 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main Container */
+.container {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 30px 40px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Title */
+h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* Sudoku Grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(9, 45px);
+  grid-template-rows: repeat(9, 45px);
+  margin: 0 auto;
+}
+
+/* Cells */
+#grid input {
+  width: 45px;
+  height: 45px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #444;
+  background: #111;
+  color: white;
+}
+
+/* Thick 3x3 Borders */
+
+/* Vertical */
+#grid input:nth-child(3n) {
+  border-right: 3px solid white;
+}
+#grid input:nth-child(9n + 1) {
+  border-left: 3px solid white;
+}
+
+/* Horizontal */
+#grid input:nth-child(n+19):nth-child(-n+27),
+#grid input:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 3px solid white;
+}
+#grid input:nth-child(-n+9) {
+  border-top: 3px solid white;
+}
+#grid input:nth-child(n+73) {
+  border-bottom: 3px solid white;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #16a34a;
+  transform: scale(1.05);
+}
+
+/* Status Text */
+#status {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Active solving highlight */
+.active {
+  background: #22c55e !important;
+  color: black !important;
+}
